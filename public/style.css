@@ -1,0 +1,92 @@
+:root {
+    --neon-blue: #00f2ff;
+    --glass: rgba(255, 255, 255, 0.1);
+    --dark: #0f172a;
+}
+
+body {
+    background: var(--dark);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.hidden { display: none !important; }
+
+.auth-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.form-content {
+    background: var(--glass);
+    padding: 2rem;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+    width: 300px;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: none;
+    background: rgba(0,0,0,0.3);
+    color: white;
+}
+
+.neon-btn {
+    background: transparent;
+    border: 2px solid var(--neon-blue);
+    color: var(--neon-blue);
+    padding: 10px 20px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 0 10px var(--neon-blue);
+}
+
+.neon-btn:hover {
+    background: var(--neon-blue);
+    color: black;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.glass-card {
+    background: var(--glass);
+    padding: 15px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.glass-nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: rgba(0,0,0,0.5);
+    border-bottom: 1px solid var(--neon-blue);
+}
+
+.ai-box {
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(0,255,0,0.05);
+    border-left: 3px solid #00ff88;
+    font-size: 0.9rem;
+}
+
+.timer-box { text-align: center; margin-top: 20px; }
+.glow-text { text-shadow: 0 0 10px var(--neon-blue); }

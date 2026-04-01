@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Mate | AI Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark-theme">
+
+    <div id="auth-container" class="auth-box">
+        <div id="login-form" class="form-content">
+            <h1 class="glow-text">Learn Mate 🤖</h1>
+            <input type="text" id="login-username" placeholder="Username">
+            <input type="password" id="login-pass" placeholder="Password">
+            <button class="neon-btn" onclick="handleLogin()">Access Dashboard</button>
+            <div class="auth-links">
+                <a onclick="showPage('register')">Create Account</a> | 
+                <a onclick="showPage('forgot')">Forgot Password?</a>
+            </div>
+        </div>
+
+        <div id="register-form" class="form-content hidden">
+            <h2 class="glow-text">Register</h2>
+            <input type="text" id="reg-user" placeholder="Username">
+            <input type="password" id="reg-pass" placeholder="Password">
+            <button class="neon-btn" onclick="handleRegister()">Register</button>
+            <p onclick="showPage('login')" class="link">Back</p>
+        </div>
+
+        <div id="forgot-form" class="form-content hidden">
+            <h2 class="glow-text">Reset Password</h2>
+            <input type="text" id="reset-user" placeholder="Username">
+            <input type="password" id="new-pass" placeholder="New Password">
+            <input type="password" id="confirm-pass" placeholder="Confirm Password">
+            <button class="neon-btn" onclick="resetPassword()">Update</button>
+            <p onclick="showPage('login')" class="link">Back</p>
+        </div>
+    </div>
+
+    <div id="dashboard" class="hidden">
+        <nav class="glass-nav">
+            <span class="logo">LEARN MATE 🤖</span>
+            <span id="user-display"></span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </nav>
+
+        <main class="grid-container">
+            <section class="card glass-card">
+                <h3>Study Planning</h3>
+                <input type="text" id="subj-input" placeholder="Subject Name">
+                <input type="text" id="topic-input" placeholder="Current Topic">
+                <input type="number" id="score-input" placeholder="Prev. Marks (%)">
+                <label style="font-size: 12px; color: #aaa;">Exam Date:</label>
+                <input type="date" id="exam-date">
+                <button class="neon-btn small" onclick="addTask()">Add Subject & Task</button>
+                <div id="task-container"></div>
+            </section>
+
+            <section class="card glass-card">
+                <h3>AI Strategy</h3>
+                <button class="neon-btn" onclick="generateAISchedule()">Generate Dynamic Plan</button>
+                <div id="ai-output" class="ai-box"></div>
+
+                <div class="timer-box">
+                    <input type="number" id="timer-input" placeholder="Mins">
+                    <h2 id="timer-display">00:00</h2>
+                    <button onclick="toggleTimer()" id="timer-btn">Start</button>
+                </div>
+                <div id="quote-box"></div>
+            </section>
+
+            <section class="card glass-card">
+                <h3>Analytics</h3>
+                <div style="height: 250px;">
+                    <canvas id="progressChart"></canvas>
+                </div>
+                <h4>Countdown & Priority</h4>
+                <div id="exam-list"></div>
+                <h4>Historical Marks</h4>
+                <div id="marks-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
